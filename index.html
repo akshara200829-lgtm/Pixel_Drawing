@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pixel the Halls</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b132b;
+      display: grid;
+      place-content: center;
+      justify-items: center;}
+    #card {
+      width: min(90vw, 600px);
+      aspect-ratio: 1;
+      border: 6px solid #e2e8f0;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      image-rendering: pixelated;}
+    
+  </style>
+</head> 
+<body>
+  <canvas id="card"></canvas>
+
+  <script>
+    const PIXEL = 25;
+    const canvas = document.getElementById('card');
+    const ctx = canvas.getContext('2d');
+    canvas.width = canvas.height = 48 * PIXEL;
+
+    const SNOW = '#f8fafc', 
+           RED = '#ef4444', GREEN = '#16a34a',
+          LIGHT = '#22c55e', GOLD = '#facc15', 
+           BLUE = '#38bdf8',
+          PURPLE = '#c084fc', DARK = '#5c3a21', FUR = '#8b5a2b',
+          TAN = '#d2a679', EYE = '#0f172a';
+
+    function rect(x, y, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x * PIXEL, y * PIXEL, w * PIXEL, h * PIXEL);
+    }
+
+    function dot(x, y, color) {
+      rect(x, y, 1, 1, color);
+    }
+
+    // draws a pattern, one pixel for every '#'
+    function stamp(rows, x, y, color) {
+      rows.forEach((row, j) => {
+        [...row].forEach((ch, i) => {
+          if (ch === '#') dot(x + i, y + j, color);
+        });
+      });
+    }
+
+    // sky and snowflakes
+    rect(0, 0, 48, 48, '#1e293b');
+    [[4, 1], [43, 1], [6, 14], [24, 14], [41, 14], [8, 18]]
+      .forEach(([x, y]) => dot(x, y, '#cbd5e1'));
+
+    // MERRY
+    stamp([
+      '#...#.####.####..####..#...#',
+      '##.##.#....#...#.#...#..#.#',
+      '#.#.#.###..####..####....#',
+      '#...#.#....#..#..#..#....#',
+      '#...#.####.#...#.#...#...#'
+    ], 10, 2, SNOW);
+
+    // CHRISTMAS
+    stamp([
+      '####.#..#.####..#.####.#####.#...#..###..####',
+      '#....#..#.#...#.#.#......#...##.##.#...#.#',
+      '#....####.####..#.####...#...#.#.#.#####.####',
+      '#....#..#.#..#..#....#...#...#...#.#...#....#',
+      '####.#..#.#...#.#.####...#...#...#.#...#.####'
+    ], 2, 8, RED);
+
+    // star
+    dot(36, 16, GOLD);
+    rect(35, 17, 3, 1, GOLD);
+
+    // tree
+    rect(35, 28, 3, 16, DARK);
+    for (let i = 0; i < 10; i++) {
+      rect(34 - i, 18 + i, 5 + i * 2, 1, GREEN);
+    }
+    // tree decoration
+    dot(36, 18, GOLD);
+    dot(35, 19, LIGHT);
+    dot(34, 20, RED);
+    dot(37, 20, BLUE);
+    dot(34, 22, LIGHT);
+    dot(39, 22, GOLD);
+    rect(30, 24, 5, 1, BLUE);
+    dot(38, 24, RED);
+    dot(30, 26, RED);
+    dot(35, 26, GOLD);
+    dot(41, 26, LIGHT);
+    // reindeer
+    rect(4, 28, 1, 2, DARK);
+    rect(15, 28, 1, 2, DARK);
+    dot(7, 29, DARK);
+    dot(12, 29, DARK);
+    rect(5, 30, 3, 1, DARK);
+    rect(12, 30, 3, 1, DARK);
+    dot(6, 31, DARK);
+    dot(13, 31, DARK);
+    // reindeer
+    rect(6, 32, 8, 1, FUR);    // forehead
+    rect(5, 33, 10, 3, FUR);   // face
+    dot(7, 34, TAN);
+    dot(12, 34, TAN);
+    dot(8, 34, EYE);
+    dot(11, 34, EYE);
+    rect(6, 36, 9, 1, FUR);
+    rect(8, 36, 5, 1, TAN);    // snout
+    rect(6, 37, 8, 1, FUR);
+    rect(7, 37, 6, 2, TAN);
+    dot(10, 37, RED);          // nose
+    rect(8, 39, 4, 1, FUR);    // neck
+    rect(7, 40, 6, 2, FUR);    // body
+    rect(7, 42, 1, 2, FUR);    // legs
+    rect(12, 42, 1, 2, FUR);
+
+    // gifts
+    rect(26, 35, 5, 4, RED);
+    rect(27, 36, 3, 2, GOLD);
+
+    rect(41, 35, 5, 5, PURPLE);
+    rect(42, 35, 2, 5, GOLD);
+    rect(41, 35, 5, 1, GOLD);
+    rect(41, 37, 5, 1, GOLD);
+    rect(25, 40, 5, 4, BLUE);
+    rect(26, 41, 3, 1, GOLD);
+    rect(26, 43, 3, 1, GOLD);
+
+    rect(40, 41, 5, 3, RED);
+    rect(41, 42, 3, 1, GOLD);
+
+    // ground
+    rect(0, 44, 48, 3, SNOW);
+  </script>
+</body>
+</html>
